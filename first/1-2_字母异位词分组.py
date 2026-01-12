@@ -26,3 +26,21 @@
 
 输出: [["a"]]
 """
+import collections
+
+def groupAnagrams(strs):
+    # key: 排序后的字符串
+    # value: 原字符串列表
+    ans = collections.defaultdict(list)
+    
+    for s in strs:
+        # 1. 将字符串 s 进行排序。sorted("eat") 会得到 ['a', 'e', 't']
+        # 2. 因为字典的 Key 必须是不可变对象，而列表是可变的，
+        #    所以我们要用 "".join() 把它拼回字符串，或者转成元组 tuple
+        key = "".join(sorted(s))
+        # 3. 将原字符串 s 添加到对应的列表中
+        ans[key].append(s)
+    
+    return list(ans.values())
+
+print(groupAnagrams(["eat", "tea", "tan", "ate", "nat", "bat"]))        

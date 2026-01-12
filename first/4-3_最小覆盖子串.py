@@ -1,0 +1,67 @@
+"""
+Docstring for first.4-3_最小覆盖子串
+给定两个字符串 s 和 t，长度分别是 m 和 n，返回 s 中的 最短窗口 子串，使得该子串包含 t 中的每一个字符（包括重复字符）。如果没有这样的子串，返回空字符串 ""。
+
+测试用例保证答案唯一。
+
+ 
+
+示例 1：
+
+输入：s = "ADOBECODEBANC", t = "ABC"
+输出："BANC"
+解释：最小覆盖子串 "BANC" 包含来自字符串 t 的 'A'、'B' 和 'C'。
+示例 2：
+
+输入：s = "a", t = "a"
+输出："a"
+解释：整个字符串 s 是最小覆盖子串。
+示例 3:
+
+输入: s = "a", t = "aa"
+输出: ""
+解释: t 中两个字符 'a' 均应包含在 s 的子串中，
+因此没有符合条件的子字符串，返回空字符串。
+
+"""
+
+
+# 滑动窗口（Sliding Window）
+# 我们需要一个动态的窗口，先向右“扩张”直到覆盖了所有目标字符，然后尝试从左侧“收缩”以找到最小长度。
+import collections
+def MinWindow(s: str, t: str) -> str:
+    need = collections.Counter(t)
+    window = collections.defaultdict(int)
+    
+    left, right = 0, 0
+    valid = 0 # 已经满足数量要求的字符种类
+    
+    start = 0
+    min_len = float('inf')
+    
+    while right < len(s):
+        c = s[right]
+        # 右移窗口
+        right += 1
+        
+        if c in need:
+            window[c] += 1
+            if window[c] == need[c]:
+                valid += 1
+        
+        while valid == len(need):
+            if right - left < min_len:
+                start = left
+                min_len = right - left
+            
+            d = s[left]
+            # 左移窗口
+            left += 1
+            
+            if d in need:
+                if window[d] == need[d]:
+                    valid -= 1
+                window[d] -= 1
+    
+    return "" if min_len == float('inf') else s[start:start + min_len]
+                
